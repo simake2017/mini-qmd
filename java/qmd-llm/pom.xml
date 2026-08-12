@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>dev.mini.qmd</groupId>
+        <artifactId>mini-qmd-parent</artifactId>
+        <version>0.1.0</version>
+    </parent>
+
+    <artifactId>qmd-llm</artifactId>
+    <name>qmd-llm</name>
+    <description>LLM integration layer</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>dev.mini.qmd</groupId>
+            <artifactId>qmd-common</artifactId>
+        </dependency>
+
+        <!-- Jackson for JSON-RPC -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
+    </dependencies>
+</project>

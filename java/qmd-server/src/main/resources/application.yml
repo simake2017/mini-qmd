@@ -1,0 +1,36 @@
+server:
+  port: 8181
+
+spring:
+  application:
+    name: mini-qmd-server
+
+# QMD 配置
+qmd:
+  # C++ daemon 路径
+  daemon:
+    path: ${QMD_DAEMON_PATH:../cpp/build/server/qmd-engine-server}
+  # 模型路径
+  models:
+    embed: ${QMD_EMBED_MODEL:${user.home}/.cache/qmd/models/embeddinggemma-300M-Q8_0.gguf}
+    reranker: ${QMD_RERANKER_MODEL:${user.home}/.cache/qmd/models/qwen3-reranker-0.6b-q8_0.gguf}
+    generator: ${QMD_GENERATOR_MODEL:${user.home}/.cache/qmd/models/qmd-query-expansion-1.7B-q4_k_m.gguf}
+  # 数据库路径
+  database:
+    path: ${QMD_DB_PATH:mini-qmd.sqlite}
+
+# Actuator 健康检查
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+# 日志
+logging:
+  level:
+    dev.mini.qmd: DEBUG
+    org.springframework.web: INFO
